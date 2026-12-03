@@ -1,494 +1,1263 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillLens | Career Intelligence</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillLens | Career Intelligence</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0b1020;
-            color: #f1f5f9;
-            min-height: 100vh;
-        }
+<style>
+:root {
+    --bg: #080b18;
+    --surface: #111629;
+    --surface2: #171d35;
+    --border: rgba(255,255,255,0.09);
+    --purple: #9b7bff;
+    --purple2: #7452ed;
+    --text: #f4f3ff;
+    --muted: #9299b4;
+    --green: #55d6a5;
+    --blue: #67b8ff;
+    --orange: #ffbd70;
+}
 
-        header {
-            padding: 24px 8%;
-            border-bottom: 1px solid #263149;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .logo {
-            font-size: 26px;
-            font-weight: bold;
-            color: #8b9cff;
-        }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 0%, rgba(117,82,237,.15), transparent 35%),
+        radial-gradient(ellipse at 90% 35%, rgba(74,99,190,.10), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
 
-        .tagline {
-            color: #94a3b8;
-            font-size: 13px;
-        }
+button, input {
+    font: inherit;
+}
 
-        main {
-            max-width: 1000px;
-            margin: 60px auto;
-            padding: 20px;
-        }
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
 
-        .hero {
-            text-align: center;
-            margin-bottom: 40px;
-        }
+header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,11,24,.8);
+    backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
 
-        .hero h1 {
-            font-size: 42px;
-            margin-bottom: 14px;
-        }
+.nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        .hero h1 span {
-            color: #8b9cff;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
 
-        .hero p {
-            color: #94a3b8;
-            line-height: 1.6;
-        }
+.logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #a78bfa, #7046e8);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    box-shadow: 0 0 25px rgba(139,92,246,.3);
+}
 
-        .upload-card {
-            background: #151e32;
-            border: 1px solid #293650;
-            border-radius: 16px;
-            padding: 30px;
-            max-width: 650px;
-            margin: auto;
-        }
+.nav-tag {
+    color: var(--muted);
+    font-size: 12px;
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 30px;
+}
 
-        label {
-            display: block;
-            margin: 18px 0 10px;
-            font-weight: bold;
-        }
+.hero {
+    padding: 66px 0 35px;
+    text-align: center;
+}
 
-        input {
-            width: 100%;
-            padding: 14px;
-            border-radius: 8px;
-            border: 1px solid #394966;
-            background: #0b1020;
-            color: white;
-        }
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid rgba(155,123,255,.25);
+    background: rgba(155,123,255,.09);
+    border-radius: 30px;
+    color: #c4b3ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
 
-        button {
-            width: 100%;
-            padding: 15px;
-            margin-top: 24px;
-            border: none;
-            border-radius: 8px;
-            background: #7185ff;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.12;
+    margin: 22px 0 16px;
+    letter-spacing: -2px;
+}
 
-        button:hover {
-            background: #596ee8;
-        }
+.gradient-text {
+    background: linear-gradient(90deg, #c4b3ff, #8d72ff, #72baff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
+.hero p {
+    max-width: 570px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
 
-        #status {
-            margin-top: 18px;
-            text-align: center;
-            color: #a5b4fc;
-        }
+.panel {
+    max-width: 760px;
+    margin: 25px auto 55px;
+    background: linear-gradient(145deg, rgba(25,31,57,.96), rgba(15,20,39,.96));
+    border: 1px solid rgba(155,123,255,.22);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
 
-        #results {
-            margin-top: 40px;
-            display: none;
-        }
+.panel h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
 
-        .result-card {
-            background: #151e32;
-            border: 1px solid #293650;
-            border-radius: 12px;
-            padding: 22px;
-            margin-bottom: 20px;
-        }
+.panel-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
 
-        .result-card h2 {
-            color: #a5b4fc;
-            margin-bottom: 15px;
-            font-size: 20px;
-        }
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 180px;
+    padding: 28px 20px;
+    border: 1.5px dashed rgba(155,123,255,.4);
+    background: rgba(155,123,255,.045);
+    text-align: center;
+    border-radius: 16px;
+    transition: .25s;
+    cursor: pointer;
+    overflow: hidden;
+}
 
-        .result-card h3 {
-            color: #c7d2fe;
-            margin: 12px 0 6px;
-            text-transform: capitalize;
-        }
+.upload-area:hover, .upload-area.dragover {
+    background: rgba(155,123,255,.11);
+    border-color: var(--purple);
+}
 
-        .result-card p,
-        .result-card li {
-            color: #cbd5e1;
-            line-height: 1.8;
-        }
+.upload-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
 
-        ul {
-            padding-left: 22px;
-        }
+.upload-area strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
 
-        .coverage {
-            font-size: 34px;
-            font-weight: bold;
-            color: #8b9cff;
-        }
+.upload-area span {
+    color: var(--muted);
+    font-size: 12px;
+}
 
-        .stage {
-            border-left: 3px solid #7185ff;
-            padding-left: 18px;
-            margin-top: 22px;
-        }
+#resume {
+    display: none;
+}
 
-        .stage h3 {
-            margin-bottom: 10px;
-            color: white;
-        }
+.file-name {
+    margin-top: 12px;
+    color: var(--green);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
 
-        .error {
-            color: #fca5a5 !important;
-        }
+.field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 22px 0 9px;
+}
 
-        footer {
-            text-align: center;
-            color: #64748b;
-            padding: 30px;
-        }
+.career-input {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #0b1022;
+    color: white;
+    outline: none;
+    transition: .2s;
+}
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
-            }
+.career-input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(155,123,255,.1);
+}
 
-            .hero h1 {
-                font-size: 30px;
-            }
+.analyze-btn {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 11px;
+    margin-top: 23px;
+    background: linear-gradient(100deg, #8060ed, #a17bff);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 0 8px 25px rgba(117,82,237,.25);
+}
 
-            main {
-                margin: 30px auto;
-            }
+.analyze-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(117,82,237,.35);
+}
 
-            .upload-card {
-                padding: 20px;
-            }
-        }
-    </style>
+.analyze-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.status {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.error {
+    color: #ff9292;
+}
+
+.results {
+    display: none;
+    padding: 15px 0 65px;
+}
+
+.section-heading {
+    margin: 25px 0 20px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.career-label {
+    color: #c4b3ff;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, rgba(23,29,53,.96), rgba(15,20,39,.96));
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+    min-width: 0;
+    transition: .25s;
+}
+
+.card:hover {
+    border-color: rgba(155,123,255,.3);
+    transform: translateY(-2px);
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.stat-description {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.coverage-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.coverage-ring {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--purple) var(--coverage, 0%), #292e48 0);
+    position: relative;
+}
+
+.coverage-ring::before {
+    content: "";
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #151b32;
+}
+
+.coverage-ring span {
+    position: relative;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid var(--border);
+    color: #d6d9ec;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.skill.green {
+    background: rgba(85,214,165,.09);
+    border-color: rgba(85,214,165,.2);
+    color: #82e5bd;
+}
+
+.skill.blue {
+    background: rgba(103,184,255,.09);
+    border-color: rgba(103,184,255,.2);
+    color: #91cbff;
+}
+
+.skill.orange {
+    background: rgba(255,189,112,.08);
+    border-color: rgba(255,189,112,.2);
+    color: #ffca91;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.related-item {
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    border-radius: 10px;
+    margin-bottom: 9px;
+}
+
+.related-item strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.related-item p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.resume-groups {
+    display: grid;
+    gap: 15px;
+}
+
+.group-title {
+    color: #b9a8ff;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    margin-bottom: 8px;
+}
+
+/* VISUAL ROADMAP */
+
+.roadmap-section {
+    margin-top: 45px;
+}
+
+.roadmap-header {
+    margin-bottom: 25px;
+}
+
+.roadmap-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.roadmap-header p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.roadmap {
+    position: relative;
+    display: grid;
+    gap: 18px;
+}
+
+.roadmap-stage {
+    display: grid;
+    grid-template-columns: 66px 1fr;
+    gap: 15px;
+    position: relative;
+}
+
+.stage-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.stage-number {
+    width: 47px;
+    height: 47px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #a78bfa, #714be0);
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 0 25px rgba(139,92,246,.2);
+    z-index: 1;
+}
+
+.roadmap-stage:nth-child(2) .stage-number {
+    background: linear-gradient(135deg, #70bfff, #477fe8);
+}
+
+.roadmap-stage:nth-child(3) .stage-number {
+    background: linear-gradient(135deg, #61d9ae, #269d80);
+}
+
+.stage-line {
+    position: absolute;
+    top: 48px;
+    bottom: -24px;
+    width: 2px;
+    background: linear-gradient(var(--purple), rgba(155,123,255,.08));
+}
+
+.roadmap-stage:last-child .stage-line {
+    display: none;
+}
+
+.stage-card {
+    background: linear-gradient(145deg, rgba(25,31,57,.97), rgba(15,20,39,.97));
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    min-width: 0;
+}
+
+.stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+}
+
+.stage-top h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+}
+
+.stage-tag {
+    color: #c7b7ff;
+    background: rgba(155,123,255,.12);
+    border: 1px solid rgba(155,123,255,.2);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.roadmap-stage:nth-child(2) .stage-tag {
+    color: #9bd4ff;
+    background: rgba(103,184,255,.1);
+    border-color: rgba(103,184,255,.2);
+}
+
+.roadmap-stage:nth-child(3) .stage-tag {
+    color: #8de8c2;
+    background: rgba(85,214,165,.1);
+    border-color: rgba(85,214,165,.2);
+}
+
+.roadmap-block {
+    margin-top: 16px;
+}
+
+.roadmap-block h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.roadmap-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.roadmap-skills span {
+    background: rgba(155,123,255,.09);
+    border: 1px solid rgba(155,123,255,.18);
+    color: #d4c8ff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.roadmap-list {
+    list-style: none;
+    display: grid;
+    gap: 9px;
+}
+
+.roadmap-list li {
+    position: relative;
+    padding-left: 17px;
+    color: #c5c9dc;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.roadmap-list li::before {
+    content: "✦";
+    color: var(--purple);
+    position: absolute;
+    left: 0;
+}
+
+.project-box {
+    background: rgba(85,214,165,.055);
+    border: 1px solid rgba(85,214,165,.16);
+    border-radius: 11px;
+    padding: 13px;
+    color: #b9e8d5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 24px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width: 700px) {
+    .hero {
+        padding-top: 45px;
+    }
+
+    .panel {
+        padding: 20px;
+        margin-bottom: 35px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .coverage-card {
+        gap: 15px;
+    }
+
+    .roadmap-stage {
+        grid-template-columns: 48px 1fr;
+        gap: 10px;
+    }
+
+    .stage-number {
+        width: 39px;
+        height: 39px;
+        border-radius: 12px;
+    }
+
+    .stage-line {
+        top: 40px;
+    }
+
+    .stage-card {
+        padding: 17px;
+    }
+
+    .roadmap-header h2 {
+        font-size: 23px;
+    }
+
+    .nav-tag {
+        font-size: 10px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">SkillLens.</div>
-    <div class="tagline">From Skills to Career Readiness</div>
+    <div class="container nav">
+        <div class="brand">
+            <div class="logo">✦</div>
+            SkillLens
+        </div>
+        <div class="nav-tag">AI Career Intelligence</div>
+    </div>
 </header>
 
-<main>
+<main class="container">
 
-    <section class="hero">
-        <h1>Discover Your <span>Career Readiness</span></h1>
-        <p>
-            Understand your skills, identify career gaps,
-            and build a personalized learning roadmap.
-        </p>
+<section class="hero">
+    <div class="eyebrow">✦ Intelligent Career Analysis</div>
+    <h1>Turn Your Skills Into<br><span class="gradient-text">Career Opportunities</span></h1>
+    <p>
+        Discover your career strengths, identify skill gaps,
+        and receive an AI-generated learning roadmap built
+        around your career goals.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Start Your Career Analysis</h2>
+    <p class="panel-subtitle">Upload your resume and choose your target career.</p>
+
+    <form id="analysisForm">
+
+        <label class="upload-area" id="uploadArea" for="resume">
+            <div class="upload-icon">📄</div>
+            <strong>Drop your resume here or browse files</strong>
+            <span>PDF format only · Your resume is used for this analysis</span>
+            <div class="file-name" id="fileName"></div>
+        </label>
+
+        <input type="file" id="resume" name="file" accept=".pdf,application/pdf" required>
+
+        <label class="field-label" for="career">Your Target Career</label>
+        <input
+            class="career-input"
+            type="text"
+            id="career"
+            name="career"
+            placeholder="e.g. Software Developer, Data Analyst, Accountant"
+            required
+        >
+
+        <button class="analyze-btn" type="submit" id="analyzeBtn">
+            ✦ Analyse My Career
+        </button>
+
+        <div class="status" id="status"></div>
+    </form>
+</section>
+
+<section class="results" id="results">
+
+    <div class="section-heading">
+        <h2>Your Career Intelligence Report</h2>
+        <p>AI-powered insights based on your resume and target career.</p>
+        <div class="career-label" id="careerLabel"></div>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="card coverage-card">
+            <div class="coverage-ring" id="coverageRing">
+                <span id="coverageNumber">0%</span>
+            </div>
+            <div>
+                <div class="card-label">Resume Evidence Coverage</div>
+                <div style="font-size:14px;font-weight:700;">Career skill alignment</div>
+                <div class="stat-description">Based on skills identified in your resume.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Matched Skills</div>
+            <div class="stat-number" id="matchedCount">0</div>
+            <div class="stat-description">Exact and equivalent matches</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Skills to Explore</div>
+            <div class="stat-number" id="missingCount">0</div>
+            <div class="stat-description">Areas identified for further learning</div>
+        </div>
+
+    </div>
+
+    <div class="two-column">
+
+        <div class="card">
+            <h3>✓ Exact Skill Matches</h3>
+            <div class="skill-list" id="exactSkills"></div>
+        </div>
+
+        <div class="card">
+            <h3>⇄ Equivalent Skills</h3>
+            <div class="skill-list" id="equivalentSkills"></div>
+        </div>
+
+        <div class="card">
+            <h3>✦ Skills to Explore</h3>
+            <div class="skill-list" id="missingSkills"></div>
+        </div>
+
+        <div class="card">
+            <h3>◈ Related Skills</h3>
+            <div id="relatedSkills"></div>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+        <h3>Resume Skills Identified</h3>
+        <div class="resume-groups" id="resumeSkills"></div>
+    </div>
+
+    <section class="roadmap-section">
+
+        <div class="roadmap-header">
+            <div class="eyebrow">✦ Your Personalized Growth Path</div>
+            <h2 style="margin-top:15px;">Your AI Learning Roadmap</h2>
+            <p>A visual learning journey designed around your target career and identified skill gaps.</p>
+        </div>
+
+        <div class="roadmap" id="roadmap"></div>
+
     </section>
 
-    <section class="upload-card">
+    <div class="disclaimer">
+        <strong>Important:</strong> Resume Evidence Coverage reflects skills identified
+        in the uploaded resume. It is not a definitive measure of your actual ability
+        or employability. Review AI-generated suggestions before making career decisions.
+    </div>
 
-        <h2>Start Your Career Analysis</h2>
-
-        <form id="analysisForm">
-
-            <label for="resume">Upload Your Resume (PDF)</label>
-            <input
-                type="file"
-                id="resume"
-                accept=".pdf,application/pdf"
-                required
-            >
-
-            <label for="career">Enter Your Target Career</label>
-            <input
-                type="text"
-                id="career"
-                placeholder="Example: Accountant"
-                required
-            >
-
-            <button type="submit" id="analyzeButton">
-                Analyze My Career
-            </button>
-
-        </form>
-
-        <p id="status"></p>
-
-    </section>
-
-    <section id="results">
-
-        <div class="result-card">
-            <h2>Resume Evidence Coverage</h2>
-            <p class="coverage" id="coverage">0%</p>
-            <p>Skills evidenced in your uploaded resume.</p>
-        </div>
-
-        <div class="result-card">
-            <h2>Extracted Resume Skills</h2>
-            <div id="resumeSkills"></div>
-        </div>
-
-        <div class="result-card">
-            <h2>Exact Matches</h2>
-            <ul id="exactSkills"></ul>
-        </div>
-
-        <div class="result-card">
-            <h2>Equivalent Matches</h2>
-            <ul id="equivalentSkills"></ul>
-        </div>
-
-        <div class="result-card">
-            <h2>Related Skills</h2>
-            <ul id="relatedSkills"></ul>
-        </div>
-
-        <div class="result-card">
-            <h2>Skills to Explore</h2>
-            <ul id="missingSkills"></ul>
-        </div>
-
-        <div class="result-card">
-            <h2>Your Learning Roadmap</h2>
-            <div id="roadmap"></div>
-        </div>
-
-    </section>
+</section>
 
 </main>
 
 <footer>
-    SkillLens — Career Intelligence Platform
+    <div class="container">
+        SkillLens · From Skills to Career Readiness
+    </div>
 </footer>
 
 <script>
-    const form = document.getElementById("analysisForm");
+const resumeInput = document.getElementById("resume");
+const uploadArea = document.getElementById("uploadArea");
+const fileName = document.getElementById("fileName");
+const form = document.getElementById("analysisForm");
+const analyzeBtn = document.getElementById("analyzeBtn");
+const statusBox = document.getElementById("status");
 
-    form.addEventListener("submit", async function(event) {
+resumeInput.addEventListener("change", () => {
+    const file = resumeInput.files[0];
+    fileName.textContent = file ? "✓ " + file.name : "";
+});
 
-        event.preventDefault();
+uploadArea.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    uploadArea.classList.add("dragover");
+});
 
-        const file = document.getElementById("resume").files[0];
-        const career = document.getElementById("career").value.trim();
-        const button = document.getElementById("analyzeButton");
-        const status = document.getElementById("status");
-        const results = document.getElementById("results");
+uploadArea.addEventListener("dragleave", () => {
+    uploadArea.classList.remove("dragover");
+});
 
-        if (!file || !career) {
-            status.textContent = "Please upload a PDF and enter a career.";
-            return;
+uploadArea.addEventListener("drop", (event) => {
+    event.preventDefault();
+    uploadArea.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (file && file.name.toLowerCase().endsWith(".pdf")) {
+        resumeInput.files = event.dataTransfer.files;
+        fileName.textContent = "✓ " + file.name;
+    } else {
+        statusBox.textContent = "Please select a PDF resume.";
+        statusBox.className = "status error";
+    }
+});
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function showSkills(elementId, items, color = "") {
+    const element = document.getElementById(elementId);
+    element.innerHTML = "";
+
+    if (!Array.isArray(items) || items.length === 0) {
+        element.innerHTML = '<span class="empty">No skills to display.</span>';
+        return;
+    }
+
+    items.forEach(item => {
+        let value = typeof item === "object"
+            ? item.required_skill || item.skill || item.name || JSON.stringify(item)
+            : item;
+
+        const span = document.createElement("span");
+        span.className = "skill " + color;
+        span.textContent = value;
+        element.appendChild(span);
+    });
+}
+
+function showRelatedSkills(items) {
+    const element = document.getElementById("relatedSkills");
+    element.innerHTML = "";
+
+    if (!Array.isArray(items) || items.length === 0) {
+        element.innerHTML = '<span class="empty">No related skills identified.</span>';
+        return;
+    }
+
+    items.forEach(item => {
+        const name = typeof item === "object"
+            ? item.required_skill || item.skill || "Related skill"
+            : item;
+
+        const evidence = typeof item === "object"
+            ? item.resume_evidence || ""
+            : "";
+
+        const explanation = typeof item === "object"
+            ? item.explanation || ""
+            : "";
+
+        const div = document.createElement("div");
+        div.className = "related-item";
+
+        const strong = document.createElement("strong");
+        strong.textContent = name;
+        div.appendChild(strong);
+
+        if (evidence || explanation) {
+            const p = document.createElement("p");
+            p.textContent = [
+                evidence ? "Resume evidence: " + evidence : "",
+                explanation
+            ].filter(Boolean).join(" · ");
+            div.appendChild(p);
         }
 
-        if (!file.name.toLowerCase().endsWith(".pdf")) {
-            status.textContent = "Please select a PDF file.";
-            return;
-        }
+        element.appendChild(div);
+    });
+}
 
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("career", career);
+function showResumeSkills(skills) {
+    const element = document.getElementById("resumeSkills");
+    element.innerHTML = "";
 
-        button.disabled = true;
-        button.textContent = "Analyzing...";
-        status.className = "";
-        status.textContent = "SkillLens is analyzing your resume...";
-        results.style.display = "none";
+    if (!skills || typeof skills !== "object") {
+        element.innerHTML = '<span class="empty">No resume skills available.</span>';
+        return;
+    }
 
-        try {
+    const groups = [
+        ["technical_skills", "Technical Skills"],
+        ["soft_skills", "Soft Skills"],
+        ["tools_and_technologies", "Tools & Technologies"],
+        ["domain_knowledge", "Domain Knowledge"]
+    ];
 
-            const response = await fetch("/analyze-resume", {
-                method: "POST",
-                body: formData
+    groups.forEach(([key, title]) => {
+        const values = skills[key];
+
+        if (!Array.isArray(values) || values.length === 0) return;
+
+        const group = document.createElement("div");
+
+        const heading = document.createElement("div");
+        heading.className = "group-title";
+        heading.textContent = title;
+        group.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "skill-list";
+
+        values.forEach(value => {
+            const span = document.createElement("span");
+            span.className = "skill";
+            span.textContent = value;
+            list.appendChild(span);
+        });
+
+        group.appendChild(list);
+        element.appendChild(group);
+    });
+
+    if (!element.children.length) {
+        element.innerHTML = '<span class="empty">No skills available.</span>';
+    }
+}
+
+function addRoadmapList(parent, items) {
+    if (!Array.isArray(items) || items.length === 0) return;
+
+    const list = document.createElement("ul");
+    list.className = "roadmap-list";
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = typeof item === "object"
+            ? item.title || item.description || JSON.stringify(item)
+            : item;
+        list.appendChild(li);
+    });
+
+    parent.appendChild(list);
+}
+
+function showRoadmap(data) {
+    const container = document.getElementById("roadmap");
+    container.innerHTML = "";
+
+    let stages = Array.isArray(data)
+        ? data
+        : data?.roadmap || data?.stages || [];
+
+    if (!Array.isArray(stages) || stages.length === 0) {
+        container.innerHTML =
+            '<div class="card"><p class="empty">No roadmap stages were returned. Please try the analysis again.</p></div>';
+        return;
+    }
+
+    stages.forEach((stage, index) => {
+        const number = index + 1;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "roadmap-stage";
+
+        const marker = document.createElement("div");
+        marker.className = "stage-marker";
+
+        const numberBox = document.createElement("div");
+        numberBox.className = "stage-number";
+        numberBox.textContent = String(number);
+
+        marker.appendChild(numberBox);
+
+        const line = document.createElement("div");
+        line.className = "stage-line";
+        marker.appendChild(line);
+
+        const card = document.createElement("div");
+        card.className = "stage-card";
+
+        const top = document.createElement("div");
+        top.className = "stage-top";
+
+        const title = document.createElement("h3");
+        title.textContent =
+            stage.title || stage.stage || `Stage ${number}`;
+
+        const tag = document.createElement("span");
+        tag.className = "stage-tag";
+        tag.textContent = number === 1
+            ? "FOUNDATION"
+            : number === 2
+                ? "INTERMEDIATE"
+                : "PRACTICAL APPLICATION";
+
+        top.append(title, tag);
+        card.appendChild(top);
+
+        const skills = stage.skills_to_learn || stage.skills || [];
+
+        if (skills.length) {
+            const block = document.createElement("div");
+            block.className = "roadmap-block";
+
+            const heading = document.createElement("h4");
+            heading.textContent = "Skills to learn";
+            block.appendChild(heading);
+
+            const skillList = document.createElement("div");
+            skillList.className = "roadmap-skills";
+
+            skills.forEach(skill => {
+                const span = document.createElement("span");
+                span.textContent = typeof skill === "object"
+                    ? skill.name || skill.title || JSON.stringify(skill)
+                    : skill;
+                skillList.appendChild(span);
             });
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.detail || "Analysis failed.");
-            }
-
-            if (data.gap_report.error) {
-                throw new Error(
-                    data.gap_report.error + ": " +
-                    (data.gap_report.details || "")
-                );
-            }
-
-            document.getElementById("coverage").textContent =
-                data.gap_report.match_percentage + "%";
-
-            const resumeSkills = data.resume_skills;
-
-            document.getElementById("resumeSkills").innerHTML = "";
-
-            for (const [category, skills] of Object.entries(resumeSkills)) {
-
-                if (Array.isArray(skills) && skills.length > 0) {
-
-                    const heading = document.createElement("h3");
-                    heading.textContent = category.replaceAll("_", " ");
-
-                    const list = document.createElement("ul");
-
-                    skills.forEach(skill => {
-                        const item = document.createElement("li");
-                        item.textContent = skill;
-                        list.appendChild(item);
-                    });
-
-                    document.getElementById("resumeSkills").appendChild(heading);
-                    document.getElementById("resumeSkills").appendChild(list);
-                }
-            }
-
-            function showList(elementId, items) {
-
-                const list = document.getElementById(elementId);
-                list.innerHTML = "";
-
-                if (!Array.isArray(items) || items.length === 0) {
-                    const item = document.createElement("li");
-                    item.textContent = "No skills to display.";
-                    list.appendChild(item);
-                    return;
-                }
-
-                items.forEach(skill => {
-
-                    const item = document.createElement("li");
-
-                    if (typeof skill === "string") {
-                        item.textContent = skill;
-                    } else {
-                        const name = skill.required_skill || "Related skill";
-                        const explanation =
-                            skill.explanation || skill.resume_evidence || "";
-
-                        item.textContent = explanation
-                            ? name + " — " + explanation
-                            : name;
-                    }
-
-                    list.appendChild(item);
-                });
-            }
-
-            showList(
-                "exactSkills",
-                data.gap_report.exact_matches || []
-            );
-
-            showList(
-                "equivalentSkills",
-                data.gap_report.equivalent_matches || []
-            );
-
-            showList(
-                "relatedSkills",
-                data.gap_report.related_skills || []
-            );
-
-            showList(
-                "missingSkills",
-                data.gap_report.missing_skills || []
-            );
-
-            const roadmapContainer = document.getElementById("roadmap");
-            roadmapContainer.innerHTML = "";
-
-            if (
-                data.learning_roadmap &&
-                Array.isArray(data.learning_roadmap.roadmap)
-            ) {
-
-                data.learning_roadmap.roadmap.forEach(stage => {
-
-                    const section = document.createElement("div");
-                    section.className = "stage";
-
-                    const heading = document.createElement("h3");
-                    heading.textContent =
-                        "Stage " + stage.stage + ": " + stage.title;
-
-                    const skills = document.createElement("p");
-                    skills.textContent =
-                        "Skills: " + stage.skills_to_learn.join(", ");
-
-                    const objectives = document.createElement("ul");
-
-                    stage.learning_objectives.forEach(objective => {
-                        const item = document.createElement("li");
-                        item.textContent = objective;
-                        objectives.appendChild(item);
-                    });
-
-                    const project = document.createElement("p");
-                    project.textContent =
-                        "Practice project: " + stage.practice_project;
-
-                    section.appendChild(heading);
-                    section.appendChild(skills);
-                    section.appendChild(objectives);
-                    section.appendChild(project);
-
-                    roadmapContainer.appendChild(section);
-                });
-
-            } else {
-                roadmapContainer.textContent =
-                    "Learning roadmap could not be generated.";
-            }
-
-            results.style.display = "block";
-            status.textContent =
-                "Career analysis completed successfully!";
-
-        } catch (error) {
-
-            status.textContent = error.message;
-            status.className = "error";
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "Analyze My Career";
-
+            block.appendChild(skillList);
+            card.appendChild(block);
         }
 
+        const objectives = stage.learning_objectives || stage.objectives || [];
+
+        if (objectives.length) {
+            const block = document.createElement("div");
+            block.className = "roadmap-block";
+
+            const heading = document.createElement("h4");
+            heading.textContent = "Learning objectives";
+            block.appendChild(heading);
+
+            addRoadmapList(block, objectives);
+            card.appendChild(block);
+        }
+
+        const project = stage.practice_project || stage.project;
+
+        if (project) {
+            const block = document.createElement("div");
+            block.className = "roadmap-block";
+
+            const heading = document.createElement("h4");
+            heading.textContent = "Practical project";
+            block.appendChild(heading);
+
+            const projectBox = document.createElement("div");
+            projectBox.className = "project-box";
+            projectBox.textContent = typeof project === "object"
+                ? project.description || project.title || JSON.stringify(project)
+                : project;
+
+            block.appendChild(projectBox);
+            card.appendChild(block);
+        }
+
+        wrapper.append(marker, card);
+        container.appendChild(wrapper);
     });
+}
+
+function displayResults(data) {
+    if (!data || !data.gap_report) {
+        throw new Error("The analysis response was incomplete.");
+    }
+
+    const gap = data.gap_report;
+
+    if (gap.error) {
+        throw new Error(gap.error);
+    }
+
+    const percentage = Math.max(
+        0,
+        Math.min(100, Number(gap.match_percentage) || 0)
+    );
+
+    document.getElementById("coverageNumber").textContent =
+        percentage + "%";
+
+    document.getElementById("coverageRing").style.setProperty(
+        "--coverage",
+        percentage + "%"
+    );
+
+    const matched = gap.matched_skills ||
+        [
+            ...(gap.exact_matches || []),
+            ...(gap.equivalent_matches || [])
+        ];
+
+    document.getElementById("matchedCount").textContent =
+        Array.isArray(matched) ? matched.length : 0;
+
+    document.getElementById("missingCount").textContent =
+        Array.isArray(gap.missing_skills)
+            ? gap.missing_skills.length
+            : 0;
+
+    showSkills("exactSkills", gap.exact_matches, "green");
+    showSkills("equivalentSkills", gap.equivalent_matches, "blue");
+    showSkills("missingSkills", gap.missing_skills, "orange");
+    showRelatedSkills(gap.related_skills);
+    showResumeSkills(data.resume_skills);
+    showRoadmap(data.learning_roadmap);
+
+    document.getElementById("careerLabel").textContent =
+        "Target career: " + document.getElementById("career").value.trim();
+
+    document.getElementById("results").style.display = "block";
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const file = resumeInput.files[0];
+    const career = document.getElementById("career").value.trim();
+
+    if (!file) {
+        statusBox.textContent = "Please upload your PDF resume.";
+        statusBox.className = "status error";
+        return;
+    }
+
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
+        statusBox.textContent = "Only PDF files are supported.";
+        statusBox.className = "status error";
+        return;
+    }
+
+    if (!career) {
+        statusBox.textContent = "Please enter your target career.";
+        statusBox.className = "status error";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("career", career);
+
+    analyzeBtn.disabled = true;
+    analyzeBtn.textContent = "✦ Analysing Your Career...";
+    statusBox.className = "status";
+    statusBox.textContent =
+        "AI is analysing your resume and preparing your personalized roadmap. Please wait.";
+
+    document.getElementById("results").style.display = "none";
+
+    try {
+        const response = await fetch("/analyze-resume", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Analysis failed. Please try again."
+            );
+        }
+
+        displayResults(data);
+
+        statusBox.textContent = "Analysis completed successfully.";
+    } catch (error) {
+        statusBox.textContent =
+            error.message || "Something went wrong. Please try again.";
+        statusBox.className = "status error";
+    } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "✦ Analyse My Career";
+    }
+});
 </script>
 
 </body>
