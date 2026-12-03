@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillLens | Career Intelligence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 24px 8%;
+            border-bottom: 1px solid #263149;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #8b9cff;
+        }
+
+        .tagline {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: #8b9cff;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .upload-card {
+            background: #151e32;
+            border: 1px solid #293650;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #394966;
+            background: #0b1020;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 8px;
+            background: #7185ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #596ee8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #status {
+            margin-top: 18px;
+            text-align: center;
+            color: #a5b4fc;
+        }
+
+        #results {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .result-card {
+            background: #151e32;
+            border: 1px solid #293650;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .result-card h2 {
+            color: #a5b4fc;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .result-card h3 {
+            color: #c7d2fe;
+            margin: 12px 0 6px;
+            text-transform: capitalize;
+        }
+
+        .result-card p,
+        .result-card li {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        .coverage {
+            font-size: 34px;
+            font-weight: bold;
+            color: #8b9cff;
+        }
+
+        .stage {
+            border-left: 3px solid #7185ff;
+            padding-left: 18px;
+            margin-top: 22px;
+        }
+
+        .stage h3 {
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .error {
+            color: #fca5a5 !important;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            main {
+                margin: 30px auto;
+            }
+
+            .upload-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SkillLens.</div>
+    <div class="tagline">From Skills to Career Readiness</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>Discover Your <span>Career Readiness</span></h1>
+        <p>
+            Understand your skills, identify career gaps,
+            and build a personalized learning roadmap.
+        </p>
+    </section>
+
+    <section class="upload-card">
+
+        <h2>Start Your Career Analysis</h2>
+
+        <form id="analysisForm">
+
+            <label for="resume">Upload Your Resume (PDF)</label>
+            <input
+                type="file"
+                id="resume"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <label for="career">Enter Your Target Career</label>
+            <input
+                type="text"
+                id="career"
+                placeholder="Example: Accountant"
+                required
+            >
+
+            <button type="submit" id="analyzeButton">
+                Analyze My Career
+            </button>
+
+        </form>
+
+        <p id="status"></p>
+
+    </section>
+
+    <section id="results">
+
+        <div class="result-card">
+            <h2>Resume Evidence Coverage</h2>
+            <p class="coverage" id="coverage">0%</p>
+            <p>Skills evidenced in your uploaded resume.</p>
+        </div>
+
+        <div class="result-card">
+            <h2>Extracted Resume Skills</h2>
+            <div id="resumeSkills"></div>
+        </div>
+
+        <div class="result-card">
+            <h2>Exact Matches</h2>
+            <ul id="exactSkills"></ul>
+        </div>
+
+        <div class="result-card">
+            <h2>Equivalent Matches</h2>
+            <ul id="equivalentSkills"></ul>
+        </div>
+
+        <div class="result-card">
+            <h2>Related Skills</h2>
+            <ul id="relatedSkills"></ul>
+        </div>
+
+        <div class="result-card">
+            <h2>Skills to Explore</h2>
+            <ul id="missingSkills"></ul>
+        </div>
+
+        <div class="result-card">
+            <h2>Your Learning Roadmap</h2>
+            <div id="roadmap"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    SkillLens — Career Intelligence Platform
+</footer>
+
+<script>
+    const form = document.getElementById("analysisForm");
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const file = document.getElementById("resume").files[0];
+        const career = document.getElementById("career").value.trim();
+        const button = document.getElementById("analyzeButton");
+        const status = document.getElementById("status");
+        const results = document.getElementById("results");
+
+        if (!file || !career) {
+            status.textContent = "Please upload a PDF and enter a career.";
+            return;
+        }
+
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+            status.textContent = "Please select a PDF file.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("career", career);
+
+        button.disabled = true;
+        button.textContent = "Analyzing...";
+        status.className = "";
+        status.textContent = "SkillLens is analyzing your resume...";
+        results.style.display = "none";
+
+        try {
+
+            const response = await fetch("/analyze-resume", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Analysis failed.");
+            }
+
+            if (data.gap_report.error) {
+                throw new Error(
+                    data.gap_report.error + ": " +
+                    (data.gap_report.details || "")
+                );
+            }
+
+            document.getElementById("coverage").textContent =
+                data.gap_report.match_percentage + "%";
+
+            const resumeSkills = data.resume_skills;
+
+            document.getElementById("resumeSkills").innerHTML = "";
+
+            for (const [category, skills] of Object.entries(resumeSkills)) {
+
+                if (Array.isArray(skills) && skills.length > 0) {
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = category.replaceAll("_", " ");
+
+                    const list = document.createElement("ul");
+
+                    skills.forEach(skill => {
+                        const item = document.createElement("li");
+                        item.textContent = skill;
+                        list.appendChild(item);
+                    });
+
+                    document.getElementById("resumeSkills").appendChild(heading);
+                    document.getElementById("resumeSkills").appendChild(list);
+                }
+            }
+
+            function showList(elementId, items) {
+
+                const list = document.getElementById(elementId);
+                list.innerHTML = "";
+
+                if (!Array.isArray(items) || items.length === 0) {
+                    const item = document.createElement("li");
+                    item.textContent = "No skills to display.";
+                    list.appendChild(item);
+                    return;
+                }
+
+                items.forEach(skill => {
+
+                    const item = document.createElement("li");
+
+                    if (typeof skill === "string") {
+                        item.textContent = skill;
+                    } else {
+                        const name = skill.required_skill || "Related skill";
+                        const explanation =
+                            skill.explanation || skill.resume_evidence || "";
+
+                        item.textContent = explanation
+                            ? name + " — " + explanation
+                            : name;
+                    }
+
+                    list.appendChild(item);
+                });
+            }
+
+            showList(
+                "exactSkills",
+                data.gap_report.exact_matches || []
+            );
+
+            showList(
+                "equivalentSkills",
+                data.gap_report.equivalent_matches || []
+            );
+
+            showList(
+                "relatedSkills",
+                data.gap_report.related_skills || []
+            );
+
+            showList(
+                "missingSkills",
+                data.gap_report.missing_skills || []
+            );
+
+            const roadmapContainer = document.getElementById("roadmap");
+            roadmapContainer.innerHTML = "";
+
+            if (
+                data.learning_roadmap &&
+                Array.isArray(data.learning_roadmap.roadmap)
+            ) {
+
+                data.learning_roadmap.roadmap.forEach(stage => {
+
+                    const section = document.createElement("div");
+                    section.className = "stage";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent =
+                        "Stage " + stage.stage + ": " + stage.title;
+
+                    const skills = document.createElement("p");
+                    skills.textContent =
+                        "Skills: " + stage.skills_to_learn.join(", ");
+
+                    const objectives = document.createElement("ul");
+
+                    stage.learning_objectives.forEach(objective => {
+                        const item = document.createElement("li");
+                        item.textContent = objective;
+                        objectives.appendChild(item);
+                    });
+
+                    const project = document.createElement("p");
+                    project.textContent =
+                        "Practice project: " + stage.practice_project;
+
+                    section.appendChild(heading);
+                    section.appendChild(skills);
+                    section.appendChild(objectives);
+                    section.appendChild(project);
+
+                    roadmapContainer.appendChild(section);
+                });
+
+            } else {
+                roadmapContainer.textContent =
+                    "Learning roadmap could not be generated.";
+            }
+
+            results.style.display = "block";
+            status.textContent =
+                "Career analysis completed successfully!";
+
+        } catch (error) {
+
+            status.textContent = error.message;
+            status.className = "error";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Analyze My Career";
+
+        }
+
+    });
+</script>
+
+</body>
+</html>
